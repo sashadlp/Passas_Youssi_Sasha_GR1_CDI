@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<h1>Météo Actuelle</h1>
+<input type="text" id="city" placeholder="Entrez une ville" />
+<button id="getWeather">Voir la météo</button>
+<div id="weather"></div>
+
+<script>
+    document.getElementById('getWeather').addEventListener('click', () => {
+        const city = document.getElementById('city').value ||'Nice';
+        const url = `weather.php?city=${city}` ;
+
+fetch(url) // Requete HTTP vers PHP
+.then(response => {
+if (!response. ok) {
+throw new Error('Erreur réseau ou API');
+}
+return response.json() ; // Convertir la réponse JSON
+})
+.then(data => {
+// Afficher les informations météo
+const weatherDiv = document.getElementById('weather');
+weatherDiv. innerHTML =`
+<p><strong>Ville :</strong> ${data.name}</p>
+<p><strong>Météo :</strong> ${data. weather[0].description}</p>
+<p><strong>Température :</strong> ${data.main.temp}°C</p>
+<p><strong>Humidité :</strong> ${data.main.humidity}%</p>
+`;
+})
+.catch(error => {
+console.error('Erreur : ', error) ;
+document.getElementById('weather').innerText = "Erreur lors de la récupération des données.";
+    });
+});
+</script>
+
+</body>
+</html>

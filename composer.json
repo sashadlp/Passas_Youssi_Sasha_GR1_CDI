@@ -1,0 +1,19 @@
+{
+    "name": "sasha/librairie",
+    "description": "projet test",
+    "autoload": {
+        "psr-4": {
+            "Sasha\\Librairie\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "sashadlp",
+            "email": "stitchedlp@gmail.com"
+        }
+    ],
+    "require": {
+        "fakerphp/faker": "^1.24",
+        "guzzlehttp/guzzle": "^7.10"
+    }
+}

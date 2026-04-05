@@ -1,0 +1,33 @@
+Lien du site : https://lotr.fandom.com/fr/wiki/Le_Seigneur_des_Anneaux_:_La_Communaut%C3%A9_de_l%27Anneau
+
+Les éléments visibles:
+Les pages annexe: front end 
+
+La fiche technique: cadre qui nous donne des informations sur le film comme son budget, le lieu de tournage, date de sortie durée ect, c'est du front end (c'est du html pour la partie code texte ect et du css pour l'aspect esthétique)
+
+Le sommaire: liste de lien cliquable qui nous emmène direct a la section qui nous intéresse, la encore c'est du front end (html)
+
+
+Les images et video: front end(css, html)
+
+la zone de commentaire: front end (souvent javascript pour le bouton) et aussi logiquement du back end pour stocker les commentaire et donner acces en fonction de si on est connecter ou pas
+
+les pubs: Front end(html js css)
+
+Les actions en arriere plan:
+cookie: il verifie si on est connecter et adapte la page en fonction de ça 
+
+espace connexion: verifie si on est connecter stock nos information 
+
+l'historique: stock les modification
+
+Front ou backend	Technologie 
+Frontend	html
+Frontend	css(l'aspect esthetique)
+Frontend	js(pour les animations)
+backend	sql(pour stocker le texte mais aussi stocker les donnés de l'utilisateur)
+
+
+
+
+

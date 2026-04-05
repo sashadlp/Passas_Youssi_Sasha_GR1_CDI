@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styleaccueil.css">
+</head>
+<body>
+
+
+<div class="section section1"> 
+    
+    <div class="box2">
+        
+        <img src="Unico_Anello.png" alt="Logo" height="150" width="150">
+       
+    </div>
+    <h1>Green Dragon</h1>    
+   
+    
+</div>
+<p>Recherchez un personnage </p>
+<p> Noter que pour bilbo et Frodo il faut noter leur nom en plus et que si vous voulez juste voir la liste complete il faut juste taper deux fois espace </p>
+
+<input type="text" id="characterName" placeholder="Nom du personnage" />
+<button id="searchBtn">Rechercher</button>
+
+<div id="result"></div>
+
+<script>
+   document.getElementById('searchBtn').addEventListener('click', () => {
+        const name = document.getElementById('characterName').value;
+        const resultDiv = document.getElementById('result');
+        
+        
+        const resource =  'character' ;
+        const url = `api.php?resource=${resource}&name=${name}`;
+
+        resultDiv.innerHTML = "Chargement des archives...";
+
+        fetch(url)
+        .then(response => {
+            if (!response.ok) throw new Error('Erreur réseau');
+            return response.json();
+        })
+        .then(data => {
+            resultDiv.innerHTML = ""; 
+
+            if (!data.docs || data.docs.length === 0) {//si la recherche correspond a 0 character ou qu'il n'est pas dans la liste
+                resultDiv.innerHTML = "Aucun résultat trouvé.";
+                return;
+            }
+
+            data.docs.forEach(item => {
+                const card = document.createElement('div');
+                card.style.borderBottom = "1px solid #ccc";
+                card.style.padding = "10px";
+
+                // Si c'est un personnage (il a une propriété 'race')
+                if (item.race) {
+                    card.innerHTML = `
+                        <p><strong>Personnage :</strong> ${item.name}</p>
+                        <p><strong>Race :</strong> ${item.race}</p>
+                        <p><strong>Royaume :</strong> ${item.realm || 'N/A'}</p>
+                    `;
+                } 
+              
+                resultDiv.appendChild(card);
+            });
+        })
+        .catch(error => {
+            console.error('Erreur :', error);
+            resultDiv.innerText = "Erreur de chargement. Vérifiez la console.";//indique qu'il y a  une erreur dans la console
+        });
+    });
+</script>
+
+</body>
+</html>
